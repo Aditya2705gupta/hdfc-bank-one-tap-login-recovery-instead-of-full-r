@@ -6,19 +6,77 @@
   <meta name="robots" content="noindex">
   <title>One-tap login recovery instead of full re-registration</title>
   <style>
-    :root { --page: #f0f2f5; --panel: #fff; --text: #1c1e21; --text-2: #65676b; --line: #e4e6eb; --blue: #0866ff; }
+    :root {
+      --page: #f6f6f4; --panel: #fff; --text: #1d1f22; --text-2: #5b5f66; --line: #dcdcd8;
+      --accent: #0f5c8c; --accent-ink: #fff; --bar: #4a4f57; --bar-skip: #c9cbcf;
+      --done: #1e7a3d; --done-bg: #e6f3ea; --warn: #8a5a00; --warn-bg: #fbf1dc; --err: #a32020; --err-bg: #fbe9e9;
+    }
     * { box-sizing: border-box; }
-    body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
-    h1 { font-size: 22px; margin: 0; flex: 1; }
-    .panel { background: var(--panel); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.12); padding: 20px; margin: 16px 0; }
-    .btn { border: 0; border-radius: 6px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--line); cursor: pointer; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    footer { color: var(--text-2); font-size: 13px; padding-bottom: 32px; }
-    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+    body { font: 15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; margin: 0; color: var(--text); background: var(--page); }
+    header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    header { display: flex; align-items: center; gap: 12px; padding-top: 20px; }
+    h1 { font-size: 20px; margin: 0; flex: 1; }
+    h2 { font-size: 16px; margin: 0 0 12px; }
+    .btn { border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px; font: 600 14px inherit; font-family: inherit; background: var(--panel); color: var(--text); cursor: pointer; min-height: 40px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); width: 100%; }
+    .btn-quiet { border: 0; background: none; color: var(--text-2); text-decoration: underline; padding: 6px 0; min-height: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
+    fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    legend { font-size: 13px; color: var(--text-2); padding: 0; margin-bottom: 4px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+    .seg label { position: relative; padding: 8px 12px; cursor: pointer; font-size: 14px; border-left: 1px solid var(--line); }
+    .seg label:first-of-type { border-left: 0; }
+    .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .seg label:has(input:checked) { background: var(--text); color: #fff; }
+    .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .phone { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px 16px; min-height: 520px; display: flex; flex-direction: column; max-width: 340px; width: 100%; }
+    .phone .bar-top { height: 4px; width: 56px; background: var(--line); border-radius: 2px; margin: 0 auto 20px; }
+    .screen { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .screen h3 { font-size: 19px; margin: 0; }
+    .screen p { margin: 0; }
+    .err-box { background: var(--err-bg); color: var(--err); border-radius: 8px; padding: 14px; }
+    .reason { color: var(--text-2); }
+    .meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+    .meter span { display: block; height: 100%; background: var(--done); transition: width .3s; }
+    .count { font-size: 13px; color: var(--text-2); }
+    ol.checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    ol.checklist li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+    .dot { width: 20px; height: 20px; flex: none; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; }
+    li.is-done { background: var(--done-bg); border-color: transparent; }
+    li.is-done .dot { background: var(--done); border-color: var(--done); }
+    li.is-done .dot::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+    li.is-next { border-color: var(--accent); }
+    li .tag { margin-left: auto; font-size: 12px; color: var(--done); }
+    .resumed { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 8px 10px; font-size: 14px; }
+    .actions { margin-top: auto; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+    .card + .card { margin-top: 16px; }
+    .funnel { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 52px; gap: 6px 10px; align-items: center; font-size: 14px; }
+    .funnel .track { height: 18px; }
+    .funnel .fill { height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; }
+    .funnel .fill.skip { background: var(--bar-skip); }
+    .funnel .val { text-align: right; font-variant-numeric: tabular-nums; }
+    .funnel .name small { display: block; color: var(--text-2); font-size: 12px; }
+    @media (max-width: 520px) {
+      .funnel { grid-template-columns: 1fr 52px; gap: 2px 10px; }
+      .funnel .name { grid-column: 1 / -1; margin-top: 8px; }
+    }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat b { display: block; font-size: 30px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .stat span { font-size: 13px; color: var(--text-2); }
+    .slider { margin-top: 14px; }
+    .slider label { display: flex; justify-content: space-between; font-size: 14px; }
+    .slider input { width: 100%; accent-color: var(--text); }
+    .note { font-size: 13px; color: var(--text-2); margin: 10px 0 0; }
+    .per1000 { display: flex; gap: 4px 24px; margin-top: 12px; font-size: 14px; flex-wrap: wrap; }
+    .per1000 b { font-variant-numeric: tabular-nums; }
+    footer { color: var(--text-2); font-size: 13px; padding: 24px 16px 32px; }
+    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
     dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
   <script>
     // Live site only (*.vercel.app): the data comes from /api/data and usage goes to PostHog. Locally and in
@@ -44,20 +102,61 @@
 </head>
 <body>
   <header>
-    <h1>One-tap login recovery instead of full re-registration</h1>
+    <h1>Login recovery card</h1>
     <button class="btn" id="about">About</button>
   </header>
   <main>
-    <section class="panel" id="app">
-      <!-- The prototype: one screen, real inputs that recompute results from the data in this folder. -->
-    </section>
+    <div class="controls">
+      <fieldset>
+        <legend>Why the login stopped</legend>
+        <div class="seg" id="trigger">
+          <label><input type="radio" name="trigger" value="system_error">System error</label>
+          <label><input type="radio" name="trigger" value="new_sim" checked>New SIM</label>
+          <label><input type="radio" name="trigger" value="new_device">New device</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Screen</legend>
+        <div class="seg" id="view">
+          <label><input type="radio" name="view" value="today">Today</label>
+          <label><input type="radio" name="view" value="card" checked>Recovery card</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="grid">
+      <div class="phone" aria-label="Phone screen mock">
+        <div class="bar-top"></div>
+        <div class="screen" id="screen" aria-live="polite"></div>
+      </div>
+
+      <div>
+        <section class="card">
+          <h2 id="funnel-title">Where logins drop off today</h2>
+          <div class="funnel" id="funnel" style="min-height:220px"></div>
+        </section>
+        <section class="card">
+          <h2>Same-session login</h2>
+          <div class="stats">
+            <div class="stat"><b id="today">–</b><span>today</span></div>
+            <div class="stat"><b id="projected">–</b><span>with the recovery card</span></div>
+          </div>
+          <div class="slider">
+            <label for="winback"><span>Restart drop-off the card wins back</span><output id="winback-out" for="winback">100%</output></label>
+            <input type="range" id="winback" min="0" max="100" step="5" value="100">
+          </div>
+          <div class="per1000"><span>Per 1,000 events: <b id="extra">–</b> more logins</span><span><b id="support">–</b> fewer support contacts</span></div>
+          <p class="note" id="note"></p>
+        </section>
+      </div>
+    </div>
   </main>
-  <footer>Independent prototype built for HDFC Bank by Aditya Gupta. Not affiliated with HDFC Bank. Synthetic data.</footer>
+  <footer>Independent prototype built for HDFC Bank by Aditya Gupta. Not affiliated with HDFC Bank. Synthetic data: 6,000 sample events, not the bank's numbers.</footer>
 
   <dialog id="intro" aria-labelledby="intro-title">
     <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">One-tap login recovery instead of full re-registration</h2>
     <dl id="intro-body"></dl>
-    <form method="dialog" style="margin-top:16px"><button class="btn btn-blue">Try it</button></form>
+    <form method="dialog" style="margin-top:16px"><button class="btn btn-primary">Try it</button></form>
   </dialog>
   <script>
     // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
@@ -70,6 +169,112 @@
     }).catch(() => {});
     document.getElementById("about").onclick = () => intro.showModal();
 
+    // Words for each trigger. "Today" copy for SIM/device is my reading of the reviews, not a captured screen.
+    const COPY = {
+      system_error: {
+        today: { title: "Something went wrong", body: "It's not you, it's the system. We are unable to proceed at the moment.", button: "OK" },
+        reason: "Something failed on our side, not yours. Your details are saved, so you only need to try again.",
+        steps: [["Customer ID and password", "done"], ["Try logging in again", "Try again"]],
+      },
+      new_sim: {
+        today: { title: "SIM changed", body: "We could not verify your device. Please register again to continue.", button: "Register again" },
+        reason: "We noticed a new SIM in your phone, so we paused your login to keep your account safe.",
+        steps: [["Customer ID and password", "done"], ["OTP to your registered mobile", "Verify with OTP"],
+                ["Link the new SIM by SMS", "Link this SIM"], ["Set your MPIN", "Set MPIN"]],
+      },
+      new_device: {
+        today: { title: "New device", body: "This device is not registered. Please register again to continue.", button: "Register again" },
+        reason: "This is a new phone for your account, so we paused your login to keep your account safe.",
+        steps: [["Customer ID and password", "done"], ["OTP to your registered mobile", "Verify with OTP"],
+                ["Check your debit card", "Check debit card"], ["Set your MPIN", "Set MPIN"]],
+      },
+    };
+    const LABEL = {
+      error_shown: "Error screen", started_registration_again: "Starts registration again", customer_id_entered: "Re-enters customer ID",
+      otp_verified: "OTP verified", sim_bound: "New SIM linked", card_verified: "Debit card checked", mpin_set: "MPIN set",
+      retried: "Tries again", logged_in: "Logged in",
+    };
+    const $ = (id) => document.getElementById(id);
+    const pct = (x) => `${x.toFixed(1)}%`;
+    let data, trigger = "new_sim", view = "card", done = 1, resumed = false;
+
+    function renderScreen() {
+      const c = COPY[trigger], el = $("screen");
+      if (view === "today") {
+        el.innerHTML = `<h3></h3><div class="err-box"></div><div class="actions"><button class="btn" style="width:100%"></button></div>`;
+        el.querySelector("h3").textContent = c.today.title;
+        el.querySelector(".err-box").textContent = c.today.body;
+        el.querySelector("button").textContent = c.today.button;
+        el.querySelector("button").onclick = () => { if (trigger !== "system_error") { done = 1; resumed = false; } setView("card"); };
+        return;
+      }
+      const total = c.steps.length, finished = done >= total;
+      el.innerHTML = `
+        <h3>${finished ? "You're logged in" : "Let's get you back in"}</h3>
+        <p class="reason"></p>
+        ${resumed && !finished ? `<p class="resumed">Picked up where you left off</p>` : ""}
+        <div><div class="meter"><span style="width:${(100 * done) / total}%"></span></div>
+        <p class="count">${done} of ${total} done</p></div>
+        <ol class="checklist">${c.steps.map(([name], i) =>
+          `<li class="${i < done ? "is-done" : i === done ? "is-next" : ""}"><span class="dot" aria-hidden="true"></span>
+           <span>${name}</span>${i < done ? `<span class="tag">Done</span>` : ""}</li>`).join("")}</ol>
+        <div class="actions"></div>`;
+      el.querySelector(".reason").textContent = finished ? "All checks passed. Nothing else to do." : c.reason;
+      const actions = el.querySelector(".actions");
+      if (finished) {
+        actions.innerHTML = `<button class="btn" style="width:100%">Start over</button>`;
+        actions.firstChild.onclick = () => { done = 1; resumed = false; renderScreen(); };
+        return;
+      }
+      actions.innerHTML = `<button class="btn btn-primary"></button><button class="btn btn-quiet">Close the app and come back</button>`;
+      const [next, leave] = actions.children;
+      next.textContent = c.steps[done][1];
+      next.onclick = () => {
+        track("step_done", { step: c.steps[done][1], trigger });
+        done += 1; resumed = false;
+        if (done >= total) track("feature_used", { feature: "recovery_completed", trigger });
+        renderScreen();
+        $("screen").querySelector("button").focus();
+      };
+      leave.onclick = () => { resumed = true; track("feature_used", { feature: "resume", trigger }); renderScreen(); };
+    }
+
+    function renderNumbers() {
+      const rows = data.views.funnel_by_trigger.filter((r) => r.trigger === trigger);
+      const out = data.views.outcomes_by_trigger.find((r) => r.trigger === trigger);
+      $("funnel-title").textContent = `Where ${{ system_error: "system-error", new_sim: "new-SIM", new_device: "new-device" }[trigger]} logins drop off today`;
+      $("funnel").innerHTML = rows.map((r) => `
+        <div class="name">${LABEL[r.step] || r.step}${r.kind === "restart" ? "<small>Skipped by the card</small>" : ""}</div>
+        <div class="track" title="${r.sessions.toLocaleString("en-IN")} of ${rows[0].sessions.toLocaleString("en-IN")} sessions">
+          <div class="fill${r.kind === "restart" ? " skip" : ""}" style="width:${r.pct_of_start}%"></div></div>
+        <div class="val">${pct(r.pct_of_start)}</div>`).join("");
+
+      // Projection: steps that stay keep today's pass rate; restart steps win back k of their drop-off.
+      const k = $("winback").value / 100;
+      const rates = rows.filter((r) => r.pass_rate !== null);
+      const today = 100 * rows.at(-1).sessions / rows[0].sessions;
+      const projected = 100 * rates.reduce((p, r) => p * (r.kind === "restart" ? r.pass_rate + k * (1 - r.pass_rate) : r.pass_rate), 1);
+      const extra = 10 * (projected - today);
+      const hasRestart = rows.some((r) => r.kind === "restart");
+      $("today").textContent = pct(today);
+      $("projected").textContent = pct(projected);
+      $("winback-out").textContent = `${$("winback").value}%`;
+      $("winback").disabled = !hasRestart;
+      $("extra").textContent = Math.round(extra);
+      $("support").textContent = Math.round(extra * out.support_rate_if_abandoned);
+      $("note").textContent = hasRestart
+        ? "Every verification step stays. Only the steps already passed are skipped."
+        : "No steps to skip here: only the A/B test can size the clearer message.";
+    }
+
+    function setView(v) { view = v; document.querySelector(`input[name=view][value=${v}]`).checked = true; renderScreen(); }
+    $("trigger").onchange = (e) => { trigger = e.target.value; done = 1; resumed = false; track("feature_used", { feature: "trigger", trigger }); renderScreen(); renderNumbers(); };
+    $("view").onchange = (e) => { view = e.target.value; track("feature_used", { feature: "view", view }); renderScreen(); };
+    $("winback").oninput = () => renderNumbers();
+    $("winback").onchange = () => track("feature_used", { feature: "winback", value: $("winback").value });
+
+    renderScreen();
+    loadData().then((d) => { data = d; renderNumbers(); });
   </script>
 </body>
 </html>

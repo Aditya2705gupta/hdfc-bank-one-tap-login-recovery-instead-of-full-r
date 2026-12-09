@@ -1,0 +1,30 @@
+{
+  "track": "product",
+  "teardown": "none: Aditya skipped the phone walk-through (the app blocks debugging or he has no account); the journey comes from RESEARCH.md",
+  "dataSource": {
+    "kind": "synthetic",
+    "urls": [
+      "https://appvulture.com/apps/hdfc-bank-app-early-access-android/",
+      "https://quashbugs.com/release-health/hdfc-bank-mobilebanking",
+      "https://play.google.com/store/apps/details?id=com.hdfcbank.android.now"
+    ],
+    "why": "Login funnel events are internal to the bank. The problem is sized from public review analyses; the funnel runs on 6,000 synthetic events shaped to fit the bank's real login events later."
+  },
+  "title": "Resume the login, don't restart registration: a recovery card for SIM and device checks",
+  "summary": "Customers who hit a SIM-change check or a generic system error are sent back to full re-registration. I built a recovery card that explains the pause and lists only the steps still needed, plus a SQL funnel on synthetic events. Skipping the repeated steps lifts same-session login after SIM/device checks from 37.8% to at most 68.2% in this sample.",
+  "pitch": "Login issues show up in 15% of one review sample of your app. I prototyped a recovery card that resumes login after a SIM or device check instead of restarting registration, with the funnel and A/B plan to test it.",
+  "headlineMetric": "Same-session login after a SIM/device check: 37.8% → up to 68.2% (synthetic sample, upper bound)",
+  "skills": [
+    "SQL",
+    "Python",
+    "Product thinking",
+    "A/B test design",
+    "Prototyping"
+  ],
+  "intro": {
+    "problem": "A returning customer whose login stops at a SIM-change check or a generic error is sent back to full registration.",
+    "evidence": "Login issues appear in 15% of App Vulture's 100-review sample of the app, and reviewers describe redoing registration after a SIM change.",
+    "solution": "A recovery card that says why the login paused, lists only the steps still needed, and resumes where the customer left off.",
+    "tryFirst": "Pick New SIM, switch between Today and Recovery card, then finish the checklist."
+  }
+}

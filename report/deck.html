@@ -7,37 +7,173 @@
     /* Product deck: 16:9 landscape slides, one point per slide. check.sh prints it to report/report.pdf. */
     @page { size: 13.333in 7.5in; margin: 0; }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 20px/1.4 Helvetica, Arial, sans-serif; color: #1c1e21; }
+    body { margin: 0; font: 20px/1.4 Helvetica, Arial, sans-serif; color: #1d1f22; }
     section { width: 13.333in; height: 7.5in; padding: 0.7in 0.8in; page-break-after: always; overflow: hidden;
               display: flex; flex-direction: column; gap: 0.25in; }
     section:last-child { page-break-after: auto; }
     h1 { font-size: 40px; margin: 0; line-height: 1.15; }
-    h2 { font-size: 30px; margin: 0; line-height: 1.2; }   /* the slide's point, as a full sentence */
-    .sub { color: #65676b; font-size: 18px; }
+    h2 { font-size: 30px; margin: 0; line-height: 1.2; }
+    .sub { color: #5b5f66; font-size: 18px; margin: 0; }
     .cols { display: flex; gap: 0.5in; flex: 1; min-height: 0; }
     .cols > * { flex: 1; min-width: 0; }
-    img { max-width: 100%; max-height: 4.6in; object-fit: contain; border: 1px solid #e4e6eb; border-radius: 8px; }
-    blockquote { margin: 0; padding-left: 16px; border-left: 3px solid #0866ff; color: #444; }
-    table { border-collapse: collapse; font-size: 17px; }
-    th, td { border-bottom: 1px solid #e4e6eb; padding: 6px 12px; text-align: left; }
-    footer { margin-top: auto; font-size: 13px; color: #65676b; }
+    img { max-width: 100%; max-height: 4.6in; object-fit: contain; border: 1px solid #dcdcd8; border-radius: 8px; }
+    blockquote { margin: 0 0 18px; padding-left: 16px; border-left: 3px solid #0f5c8c; color: #333; }
+    blockquote cite { display: block; font-size: 15px; color: #5b5f66; font-style: normal; margin-top: 4px; }
+    table { border-collapse: collapse; font-size: 18px; }
+    th, td { border-bottom: 1px solid #dcdcd8; padding: 7px 14px; text-align: left; }
+    td.n { text-align: right; font-variant-numeric: tabular-nums; }
+    footer { margin-top: auto; font-size: 13px; color: #5b5f66; }
+    .big { font-size: 64px; font-weight: 700; line-height: 1; }
+    .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 17px; }
+    .flow span { border: 1.5px solid #4a4f57; border-radius: 6px; padding: 8px 12px; }
+    .flow span.rep { border-style: dashed; color: #8a5a00; border-color: #8a5a00; }
+    .flow span.err { border-color: #a32020; color: #a32020; }
+    .flow i { font-style: normal; color: #5b5f66; }
+    .bars { display: grid; grid-template-columns: 3.2in 1fr 0.9in; gap: 8px 14px; align-items: center; font-size: 18px; }
+    .bars .b { height: 26px; background: #4a4f57; border-radius: 0 4px 4px 0; }
+    .bars .b.skip { background: #c9cbcf; }
+    .bars .v { text-align: right; font-variant-numeric: tabular-nums; }
+    .mock { border: 1px solid #dcdcd8; border-radius: 18px; padding: 22px; font-size: 17px; }
+    .mock h3 { margin: 0 0 10px; font-size: 22px; }
+    .mock .e { background: #fbe9e9; color: #a32020; padding: 12px; border-radius: 8px; }
+    .mock ol { padding-left: 22px; margin: 10px 0 0; }
+    .mock .ok { color: #1e7a3d; }
+    ol.why { margin: 0; padding-left: 26px; } ol.why li { margin-bottom: 12px; }
+    ol.why small { display: block; color: #5b5f66; font-size: 15px; }
   </style>
 </head>
 <body>
-  <!-- 10–12 slides. Headline = the point. Few words, one real screen or one chart per slide. -->
   <section>
-    <h1>One-tap login recovery instead of full re-registration</h1>
-    <p class="sub">An independent product case study on HDFC Bank by Aditya Gupta, NSUT.</p>
-    <footer>Not affiliated with or endorsed by HDFC Bank.</footer>
+    <h1>Resume the login, don't restart registration</h1>
+    <p class="sub">A recovery card for customers stopped by a SIM change, a new device or a system error.<br>
+      An independent product case study on HDFC Bank by Aditya Gupta, B.Tech, NSUT.</p>
+    <footer>Not affiliated with or endorsed by HDFC Bank. Funnel numbers come from 6,000 synthetic events, not the bank's data.</footer>
   </section>
-  <section><h2>REPLACE: the problem, in one sentence</h2></section>
-  <section><h2>REPLACE: who feels it</h2><!-- 2–3 real review quotes from RESEARCH.md, with sources --></section>
-  <section><h2>REPLACE: where it happens in the journey</h2><!-- real screens from report/screens/ --></section>
-  <section><h2>REPLACE: the root cause</h2><!-- the why chain, with evidence --></section>
-  <section><h2>REPLACE: the fix</h2><!-- one feature to add, change or remove; before and after --></section>
-  <section><h2>REPLACE: try the prototype</h2><!-- screenshot + live link --></section>
-  <section><h2>REPLACE: how we know it worked</h2><!-- success metric, guardrail, A/B plan, sizing from the code --></section>
-  <section><h2>REPLACE: risks and trade-offs</h2></section>
-  <section><h2>REPLACE: what I'd do next</h2><!-- and how I used AI, and how I checked it --></section>
+
+  <section>
+    <h2>Login is a top complaint: 15% of one 100-review sample is about logging in</h2>
+    <div class="cols">
+      <div><p class="big">15%</p><p>of App Vulture's 100-review sample mention login issues, including repeated "system" errors and
+        redoing full registration after a SIM change.</p></div>
+      <div><p class="big">24%</p><p>of bug reports in Quash's analysis of 13,800 reviews hit high-stakes flows: payments, login and data.</p></div>
+    </div>
+    <footer>Sources: App Vulture, 28 Oct 2026 (appvulture.com/apps/hdfc-bank-app-early-access-android); Quash, 15 Oct 2026
+      (quashbugs.com/release-health/hdfc-bank-mobilebanking).</footer>
+  </section>
+
+  <section>
+    <h2>Customers read a security pause as a broken app</h2>
+    <div>
+      <blockquote>"Every time I try to log in to manage my credit card, I am repeatedly greeted with the same error: 'It's not
+        you, it's the system. We are unable to proceed at the moment.'"<cite>Google Play review, 5 Sep 2026</cite></blockquote>
+      <blockquote>"while opening the app it says risky app detected and force me to close the app. But it does not say which
+        app it is talking about and what to uninstall"<cite>Google Play review, 28 Nov 2026</cite></blockquote>
+      <blockquote>"App is too slow. Click on the mobile app to put mpin, it atleast takes 5 seconds for the keypad to come."
+        <cite>Google Play review, 12 Sep 2026</cite></blockquote>
+    </div>
+    <footer>Reviewer names left out. Source: Google Play and AppBrain listings, via RESEARCH.md.</footer>
+  </section>
+
+  <section>
+    <h2>After a SIM change, the customer redoes steps they had already passed</h2>
+    <div class="flow">
+      <span>Opens app, logs in</span><i>then</i><span class="err">SIM or device check fires</span><i>then</i>
+      <span class="err">Generic error screen</span><i>then</i><span class="rep">Starts registration again</span><i>then</i>
+      <span class="rep">Re-enters customer ID</span><i>then</i><span>OTP</span><i>then</i><span>Link SIM / check card</span>
+      <i>then</i><span>Set MPIN</span><i>then</i><span>Logged in</span>
+    </div>
+    <p class="sub">Dashed: steps the customer already passed before the check. Red: where the reviews say it goes wrong.</p>
+    <footer>No phone walk-through for this case study: the journey is drawn from the reviews in RESEARCH.md, not captured
+      screens. The bank's real steps may differ.</footer>
+  </section>
+
+  <section>
+    <h2>In the sample funnel, 71.8% of lost SIM and device logins are lost at the two repeated steps</h2>
+    <div class="bars">
+      <div>Error screen</div><div class="b" style="width:100%"></div><div class="v">100.0%</div>
+      <div>Starts registration again</div><div class="b skip" style="width:63.1%"></div><div class="v">63.1%</div>
+      <div>Re-enters customer ID</div><div class="b skip" style="width:53.8%"></div><div class="v">53.8%</div>
+      <div>OTP verified</div><div class="b" style="width:48.2%"></div><div class="v">48.2%</div>
+      <div>New SIM linked</div><div class="b" style="width:39.5%"></div><div class="v">39.5%</div>
+      <div>MPIN set</div><div class="b" style="width:37.3%"></div><div class="v">37.3%</div>
+      <div>Logged in</div><div class="b" style="width:36.3%"></div><div class="v">36.3%</div>
+    </div>
+    <p class="sub">New-SIM events, share still in the flow at each step (1,683 events). Light bars are the repeated steps.</p>
+    <footer>Synthetic: 6,000 events, pass rates set in generate_dataset.py. Query funnel_by_trigger in sql/queries.sql.</footer>
+  </section>
+
+  <section>
+    <h2>Root cause: the security check and the recovery are one gate, so a pause becomes a restart</h2>
+    <ol class="why">
+      <li>The customer quits at the error screen.<small>Largest single drop in the sample funnel; "same error" every time in reviews.</small></li>
+      <li>Why? The screen looks like a failure, not a check.<small>"It's not you, it's the system" names no cause and no next step.</small></li>
+      <li>Why? The screen does not say what happened or what is left.<small>"does not say which app ... and what to uninstall".</small></li>
+      <li>Why? The flow treats a known customer on a new SIM as a new registration.<small>Reviews describe redoing full registration after a SIM change.</small></li>
+      <li>So the fix is in the recovery path, not in the checks.<small>The checks stay. What changes is the words and where the flow restarts.</small></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The fix: one recovery card that explains the pause and resumes the flow</h2>
+    <div class="cols">
+      <div class="mock"><p class="sub">Today</p><h3>SIM changed</h3>
+        <p class="e">We could not verify your device. Please register again to continue.</p>
+        <p>Button: Register again, then the full registration form.</p></div>
+      <div class="mock"><p class="sub">Recovery card</p><h3>Let's get you back in</h3>
+        <p>We noticed a new SIM in your phone, so we paused your login to keep your account safe.</p>
+        <ol><li class="ok">Customer ID and password: done</li><li>OTP to your registered mobile</li>
+          <li>Link the new SIM by SMS</li><li>Set your MPIN</li></ol>
+        <p>Progress kept if the customer leaves and comes back.</p></div>
+    </div>
+    <footer>"Today" copy is my reading of the reviews, not a captured screen. Every verification step stays in the card.</footer>
+  </section>
+
+  <section>
+    <h2>The prototype: three triggers, today's screen vs the card, and the funnel beside it</h2>
+    <div class="cols">
+      <img src="screens/prototype.png" alt="Prototype at phone width: recovery card, new-SIM funnel and same-session login projection">
+    </div>
+    <footer>Live link and source code in the README. Try: pick New SIM, switch Today / Recovery card, finish the checklist,
+      move the slider.</footer>
+  </section>
+
+  <section>
+    <h2>Success is same-session login after the pause; fraud flags must stay flat</h2>
+    <table>
+      <tr><th>Success metric</th><td>Same-session login completion after a SIM, device or system-error event</td></tr>
+      <tr><th>Sizing (sample)</th><td>37.8% today, up to 68.2% if the repeated steps go: +304 logins and about 102 fewer support contacts per 1,000 SIM/device events</td></tr>
+      <tr><th>Guardrails</th><td>Fraud flags and completion of every verification step stay flat; no step removed</td></tr>
+      <tr><th>A/B test</th><td>50/50 on events that hit the check: card vs today's error screen</td></tr>
+      <tr><th>Size and length</th><td>1,510 events per arm to see +5 points from 37.8%; run at least 2 weeks to read 14-day return logins</td></tr>
+      <tr><th>Decision</th><td>Ship if completion rises and both guardrails hold; system-error events read separately</td></tr>
+    </table>
+    <footer>Upper bound: it assumes the card loses nobody at the steps it skips. The slider in the prototype lowers it.
+      Sample size: two proportions, alpha 0.05, power 0.8 (analysis.py).</footer>
+  </section>
+
+  <section>
+    <h2>The trade-off: a longer first screen for far fewer restarts</h2>
+    <table>
+      <tr><th>Risk</th><th>What I'd do</th></tr>
+      <tr><td>A longer first screen slows the people who would have passed anyway</td><td>Keep the card to one reason line and the checklist</td></tr>
+      <tr><td>A clearer message helps a fraudster understand the check</td><td>Name the trigger only (new SIM, new device), never the rule; risk team signs off the copy</td></tr>
+      <tr><td>Saved progress could be misused on a stolen phone</td><td>Keep only steps already passed on this device, and expire them quickly</td></tr>
+      <tr><td>System errors have no step to skip</td><td>Sized only by the A/B test; the card still says it is not the customer's fault</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Next: plug the funnel into real login events, then run the test</h2>
+    <div class="cols">
+      <div><p><b>Next</b></p><ol class="why">
+        <li>Map the real login steps to flow_steps and rerun the four queries on real events.</li>
+        <li>Check the projection against the real funnel before promising any lift.</li>
+        <li>Later: let the support assistant answer "why was I blocked?" using only the approved recovery steps.</li></ol></div>
+      <div><p><b>How I used AI</b></p><p>Claude drafted the data generator, SQL, prototype and this deck. I checked
+        that the SQL projection matches a separate pandas calculation (a test), and that no verification step is
+        dropped from the card (another test). Every number here comes from running the code.</p></div>
+    </div>
+    <footer>The same funnel and card fit other bank apps that re-verify on SIM or device change; only the steps and copy change.</footer>
+  </section>
 </body>
 </html>
