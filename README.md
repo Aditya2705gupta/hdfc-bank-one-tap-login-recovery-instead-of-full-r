@@ -3,7 +3,7 @@
 An independent project on **HDFC Bank**, built with public information by Aditya Gupta, B.Tech, NSUT.
 It is not affiliated with or endorsed by HDFC Bank.
 
-**Live prototype:** {{LIVE_URL}}  ·  **Deck:** [report/report.pdf](report/report.pdf)
+**Live prototype:** https://hdfc-bank-one-tap-login-recovery-in.vercel.app  ·  **Deck:** [report/report.pdf](report/report.pdf)
 
 > Synthetic data: 6,000 sample login events generated to a fixed seed, shaped to public reviews. Findings are
 > illustrative, not the bank's real numbers.
