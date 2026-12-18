@@ -7,37 +7,63 @@
   <title>One-tap login recovery instead of full re-registration</title>
   <style>
     :root {
-      --page: #f6f6f4; --panel: #fff; --text: #1d1f22; --text-2: #5b5f66; --line: #dcdcd8;
-      --accent: #0f5c8c; --accent-ink: #fff; --bar: #4a4f57; --bar-skip: #c9cbcf;
-      --done: #1e7a3d; --done-bg: #e6f3ea; --warn: #8a5a00; --warn-bg: #fbf1dc; --err: #a32020; --err-bg: #fbe9e9;
+      --navy: #004c8f; --navy-dark: #003a6e; --navy-bg: #e8f0f8; --red: #ed232a; --red-bg: #fdeaea;
+      --page: #f4f6f9; --panel: #fff; --text: #1d1f22; --text-2: #5b5f66; --line: #dcdfe4;
+      --slate: #2c3440; --slate-bg: #eef1f5; --bar: #4a4f57; --bar-skip: #c9cbcf;
+      --done: #1e7a3d; --done-bg: #e6f3ea; --warn: #8a5a00; --warn-bg: #fbf1dc;
     }
     * { box-sizing: border-box; }
     body { font: 15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    header, main, .story, footer { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
     header { display: flex; align-items: center; gap: 12px; padding-top: 20px; }
-    h1 { font-size: 20px; margin: 0; flex: 1; }
+    h1 { font-size: 22px; margin: 0; flex: 1; color: var(--navy); }
     h2 { font-size: 16px; margin: 0 0 12px; }
     .btn { border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px; font: 600 14px inherit; font-family: inherit; background: var(--panel); color: var(--text); cursor: pointer; min-height: 40px; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); width: 100%; }
+    .btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; width: 100%; }
     .btn-quiet { border: 0; background: none; color: var(--text-2); text-decoration: underline; padding: 6px 0; min-height: 0; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
-    fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+    .story { margin-top: 14px; }
+    .story-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 10px; }
+    .story-in > div { padding: 14px 18px; border-left: 1px solid var(--line); }
+    .story-in > div:first-child { border-left: 0; }
+    .story h3 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); margin: 0 0 6px; }
+    .story p { margin: 0 0 8px; font-size: 14px; }
+    .story blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--red); background: var(--red-bg); font-size: 13px; }
+    .story blockquote small { display: block; color: var(--text-2); margin-top: 2px; }
+    .story ol { margin: 0; padding-left: 18px; font-size: 14px; }
+    .story li { margin-bottom: 4px; }
+    @media (max-width: 860px) { .story-in { grid-template-columns: 1fr; } .story-in > div { border-left: 0; border-top: 1px solid var(--line); } .story-in > div:first-child { border-top: 0; } }
+
+    main { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; margin-top: 20px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .side-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; margin-bottom: 6px; }
+    .side-note { margin: 0 0 12px; font-size: 14px; color: var(--text-2); }
+    .cust { background: #fff; border: 2px solid var(--navy-bg); border-radius: 16px; padding: 16px; }
+    .cust .side-tag { background: var(--navy-bg); color: var(--navy); }
+    .team { background: var(--slate-bg); border-radius: 16px; padding: 16px; }
+    .team .side-tag { background: #dde3ea; color: var(--slate); }
+    .howto { background: #fff8e6; border: 1px solid #f3d58a; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+    .howto b { display: block; margin-bottom: 2px; }
+
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    fieldset { border: 0; padding: 0; margin: 0; }
     legend { font-size: 13px; color: var(--text-2); padding: 0; margin-bottom: 4px; }
-    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
-    .seg label { position: relative; padding: 8px 12px; cursor: pointer; font-size: 14px; border-left: 1px solid var(--line); }
+    .seg { display: inline-flex; border: 1px solid var(--navy); border-radius: 6px; overflow: hidden; background: var(--panel); }
+    .seg label { position: relative; padding: 7px 12px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--navy); border-left: 1px solid var(--navy); }
     .seg label:first-of-type { border-left: 0; }
     .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-    .seg label:has(input:checked) { background: var(--text); color: #fff; }
-    .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
-    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
-    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
-    .phone { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px 16px; min-height: 520px; display: flex; flex-direction: column; max-width: 340px; width: 100%; }
-    .phone .bar-top { height: 4px; width: 56px; background: var(--line); border-radius: 2px; margin: 0 auto 20px; }
-    .screen { flex: 1; display: flex; flex-direction: column; gap: 12px; }
-    .screen h3 { font-size: 19px; margin: 0; }
+    .seg label:has(input:checked) { background: var(--navy); color: #fff; }
+    .seg label:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: -2px; }
+
+    .phone { border: 8px solid #1c1c1c; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.12); max-width: 340px; margin: 0 auto; min-height: 540px; display: flex; flex-direction: column; }
+    .app-bar { background: var(--navy); color: #fff; padding: 12px 16px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; }
+    .app-bar span { font-weight: 400; opacity: .8; font-size: 13px; }
+    .app-bar::after { content: none; }
+    .screen { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-top: 3px solid var(--red); }
+    .screen h3 { font-size: 19px; margin: 0; color: var(--navy-dark); }
     .screen p { margin: 0; }
-    .err-box { background: var(--err-bg); color: var(--err); border-radius: 8px; padding: 14px; }
+    .err-box { background: var(--red-bg); color: #a32020; border-radius: 8px; padding: 14px; }
     .reason { color: var(--text-2); }
     .meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
     .meter span { display: block; height: 100%; background: var(--done); transition: width .3s; }
@@ -48,12 +74,19 @@
     li.is-done { background: var(--done-bg); border-color: transparent; }
     li.is-done .dot { background: var(--done); border-color: var(--done); }
     li.is-done .dot::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
-    li.is-next { border-color: var(--accent); }
+    li.is-next { border-color: var(--navy); border-width: 2px; }
     li .tag { margin-left: auto; font-size: 12px; color: var(--done); }
     .resumed { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 8px 10px; font-size: 14px; }
     .actions { margin-top: auto; display: flex; flex-direction: column; gap: 6px; align-items: center; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
-    .card + .card { margin-top: 16px; }
+    .tap-hint { font-size: 12px; font-weight: 700; color: var(--red); align-self: stretch; text-align: center; }
+    @media (prefers-reduced-motion: no-preference) { .actions .btn-primary, .actions .btn-go { animation: nudge 1.6s ease-in-out infinite; } }
+    @keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(0,76,143,.4); } 50% { box-shadow: 0 0 0 6px rgba(0,76,143,0); } }
+
+    .panel { background: var(--panel); border: 1px solid #d5dbe3; border-radius: 10px; overflow: hidden; }
+    .panel + .panel { margin-top: 16px; }
+    .panel-bar { background: var(--slate); color: #fff; padding: 10px 18px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
+    .panel-bar span { font-weight: 400; opacity: .75; }
+    .panel-body { padding: 18px; }
     .funnel { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 52px; gap: 6px 10px; align-items: center; font-size: 14px; }
     .funnel .track { height: 18px; }
     .funnel .fill { height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; }
@@ -69,7 +102,7 @@
     .stat span { font-size: 13px; color: var(--text-2); }
     .slider { margin-top: 14px; }
     .slider label { display: flex; justify-content: space-between; font-size: 14px; }
-    .slider input { width: 100%; accent-color: var(--text); }
+    .slider input { width: 100%; accent-color: var(--slate); }
     .note { font-size: 13px; color: var(--text-2); margin: 10px 0 0; }
     .per1000 { display: flex; gap: 4px 24px; margin-top: 12px; font-size: 14px; flex-wrap: wrap; }
     .per1000 b { font-variant-numeric: tabular-nums; }
@@ -102,56 +135,88 @@
 </head>
 <body>
   <header>
-    <h1>Login recovery card</h1>
+    <h1>Resume the login, don't restart registration</h1>
     <button class="btn" id="about">About</button>
   </header>
-  <main>
-    <div class="controls">
-      <fieldset>
-        <legend>Why the login stopped</legend>
-        <div class="seg" id="trigger">
-          <label><input type="radio" name="trigger" value="system_error">System error</label>
-          <label><input type="radio" name="trigger" value="new_sim" checked>New SIM</label>
-          <label><input type="radio" name="trigger" value="new_device">New device</label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Screen</legend>
-        <div class="seg" id="view">
-          <label><input type="radio" name="view" value="today">Today</label>
-          <label><input type="radio" name="view" value="card" checked>Recovery card</label>
-        </div>
-      </fieldset>
-    </div>
 
-    <div class="grid">
+  <section class="story" aria-label="The problem">
+    <div class="story-in">
+      <div>
+        <h3>What's happening</h3>
+        <p>A returning HDFC Bank customer opens the app. It spots a <b>new SIM</b>, a <b>new phone</b> or hits a <b>system error</b>, and sends them back to <b>full registration</b>: customer ID, OTP, SIM link and MPIN, all again. Many give up or call support.</p>
+        <blockquote>"Every time I try to log in … 'It's not you, it's the system. We are unable to proceed at the moment.'"<small>Google Play review, Sep 2026</small></blockquote>
+      </div>
+      <div>
+        <h3>The fix</h3>
+        <p>A <b>recovery card</b> that says in plain words why the login paused, keeps the steps the customer already passed, and lists only the ones left.</p>
+        <p>Every security check stays. Only the repeated steps go.</p>
+        <p style="color:var(--text-2);font-size:13px">Login problems show up in 15% of one 100-review sample of the app.</p>
+      </div>
+      <div>
+        <h3>What you do here</h3>
+        <ol>
+          <li>On the left you are the <b>customer</b>. Pick why the login stopped.</li>
+          <li>Look at <b>Today's app</b>: the dead end.</li>
+          <li>Switch to <b>With recovery card</b> and tap the blue button on the phone to finish each step.</li>
+          <li>On the right is what the <b>bank's team</b> sees: where logins drop off and how many the card wins back.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="cust" aria-labelledby="cust-title">
+      <span class="side-tag">Customer view</span>
+      <p class="side-note" id="cust-title">What the customer sees on their phone when the login stops.</p>
+      <div class="controls">
+        <fieldset>
+          <legend>1. Why the login stopped</legend>
+          <div class="seg" id="trigger">
+            <label><input type="radio" name="trigger" value="system_error">System error</label>
+            <label><input type="radio" name="trigger" value="new_sim" checked>New SIM</label>
+            <label><input type="radio" name="trigger" value="new_device">New phone</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Which version of the app</legend>
+          <div class="seg" id="view">
+            <label><input type="radio" name="view" value="today">Today's app</label>
+            <label><input type="radio" name="view" value="card" checked>With recovery card</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="howto" id="howto" aria-live="polite"><b>How to try it</b></div>
       <div class="phone" aria-label="Phone screen mock">
-        <div class="bar-top"></div>
+        <div class="app-bar">Login <span id="bar-state"></span></div>
         <div class="screen" id="screen" aria-live="polite"></div>
       </div>
+    </section>
 
-      <div>
-        <section class="card">
-          <h2 id="funnel-title">Where logins drop off today</h2>
-          <div class="funnel" id="funnel" style="min-height:220px"></div>
-        </section>
-        <section class="card">
-          <h2>Same-session login</h2>
+    <section class="team" aria-labelledby="team-title">
+      <span class="side-tag">HDFC Bank team view</span>
+      <p class="side-note" id="team-title">Internal numbers for the login product team: is the card worth building? Synthetic sample of 6,000 login events, not the bank's data.</p>
+      <div class="panel">
+        <div class="panel-bar"><span style="opacity:1;font-weight:600" id="funnel-title">Where logins drop off today</span><span>internal</span></div>
+        <div class="panel-body"><div class="funnel" id="funnel" style="min-height:220px"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-bar">Same-session login <span>internal</span></div>
+        <div class="panel-body">
           <div class="stats">
-            <div class="stat"><b id="today">–</b><span>today</span></div>
+            <div class="stat"><b id="today">–</b><span>log in the same session today</span></div>
             <div class="stat"><b id="projected">–</b><span>with the recovery card</span></div>
           </div>
           <div class="slider">
-            <label for="winback"><span>Restart drop-off the card wins back</span><output id="winback-out" for="winback">100%</output></label>
+            <label for="winback"><span>Share of restart drop-off the card wins back</span><output id="winback-out" for="winback">100%</output></label>
             <input type="range" id="winback" min="0" max="100" step="5" value="100">
           </div>
           <div class="per1000"><span>Per 1,000 events: <b id="extra">–</b> more logins</span><span><b id="support">–</b> fewer support contacts</span></div>
           <p class="note" id="note"></p>
-        </section>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
-  <footer>Independent prototype built for HDFC Bank by Aditya Gupta. Not affiliated with HDFC Bank. Synthetic data: 6,000 sample events, not the bank's numbers.</footer>
+  <footer>Independent prototype built for HDFC Bank by Aditya Gupta. Not affiliated with HDFC Bank. The colours echo the bank's app; the screens are mock-ups, not captured screens. Synthetic data: 6,000 sample events, not the bank's numbers.</footer>
 
   <dialog id="intro" aria-labelledby="intro-title">
     <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">One-tap login recovery instead of full re-registration</h2>
@@ -198,10 +263,19 @@
     const pct = (x) => `${x.toFixed(1)}%`;
     let data, trigger = "new_sim", view = "card", done = 1, resumed = false;
 
+    function setTip(text, state) {
+      $("howto").innerHTML = "<b>How to try it</b>";
+      $("howto").append(text);
+      $("bar-state").textContent = state;
+    }
+
     function renderScreen() {
       const c = COPY[trigger], el = $("screen");
       if (view === "today") {
-        el.innerHTML = `<h3></h3><div class="err-box"></div><div class="actions"><button class="btn" style="width:100%"></button></div>`;
+        setTip(trigger === "system_error"
+          ? "This is today's app: a vague error and an OK button, with no next step. Switch to \"With recovery card\" above to see the fix."
+          : "This is today's app: the customer is sent back to full registration, even though they already passed most checks. Tap \"Register again\" on the phone, or switch to \"With recovery card\" above.", "Today");
+        el.innerHTML = `<h3></h3><div class="err-box"></div><div class="actions"><button class="btn btn-go" style="width:100%"></button></div>`;
         el.querySelector("h3").textContent = c.today.title;
         el.querySelector(".err-box").textContent = c.today.body;
         el.querySelector("button").textContent = c.today.button;
@@ -209,6 +283,10 @@
         return;
       }
       const total = c.steps.length, finished = done >= total;
+      setTip(finished
+        ? "Done: the customer is logged in without registering again. Try another reason above, or \"Today's app\" to compare."
+        : `You are the customer. Tap the blue "${c.steps[done][1]}" button on the phone to finish step ${done + 1} of ${total}. Tap "Close the app and come back" to see that progress is kept.`,
+        finished ? "Logged in" : `Step ${done + 1} of ${total}`);
       el.innerHTML = `
         <h3>${finished ? "You're logged in" : "Let's get you back in"}</h3>
         <p class="reason"></p>
@@ -226,15 +304,15 @@
         actions.firstChild.onclick = () => { done = 1; resumed = false; renderScreen(); };
         return;
       }
-      actions.innerHTML = `<button class="btn btn-primary"></button><button class="btn btn-quiet">Close the app and come back</button>`;
-      const [next, leave] = actions.children;
+      actions.innerHTML = `<div class="tap-hint">Step ${done + 1} of ${total}: tap the blue button</div><button class="btn btn-primary"></button><button class="btn btn-quiet">Close the app and come back</button>`;
+      const [, next, leave] = actions.children;
       next.textContent = c.steps[done][1];
       next.onclick = () => {
         track("step_done", { step: c.steps[done][1], trigger });
         done += 1; resumed = false;
         if (done >= total) track("feature_used", { feature: "recovery_completed", trigger });
         renderScreen();
-        $("screen").querySelector("button").focus();
+        $("screen").querySelector(".btn-primary, .btn")?.focus();
       };
       leave.onclick = () => { resumed = true; track("feature_used", { feature: "resume", trigger }); renderScreen(); };
     }
@@ -242,7 +320,7 @@
     function renderNumbers() {
       const rows = data.views.funnel_by_trigger.filter((r) => r.trigger === trigger);
       const out = data.views.outcomes_by_trigger.find((r) => r.trigger === trigger);
-      $("funnel-title").textContent = `Where ${{ system_error: "system-error", new_sim: "new-SIM", new_device: "new-device" }[trigger]} logins drop off today`;
+      $("funnel-title").textContent = `Where ${{ system_error: "system-error", new_sim: "new-SIM", new_device: "new-phone" }[trigger]} logins drop off today`;
       $("funnel").innerHTML = rows.map((r) => `
         <div class="name">${LABEL[r.step] || r.step}${r.kind === "restart" ? "<small>Skipped by the card</small>" : ""}</div>
         <div class="track" title="${r.sessions.toLocaleString("en-IN")} of ${rows[0].sessions.toLocaleString("en-IN")} sessions">
