@@ -24,18 +24,26 @@
     :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
     .story { margin-top: 14px; }
-    .story-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 10px; }
-    .story-in > div { padding: 14px 18px; border-left: 1px solid var(--line); }
-    .story-in > div:first-child { border-left: 0; }
-    .story h3 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); margin: 0 0 6px; }
-    .story p { margin: 0 0 8px; font-size: 14px; }
-    .story blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--red); background: var(--red-bg); font-size: 13px; }
-    .story blockquote small { display: block; color: var(--text-2); margin-top: 2px; }
-    .story ol { margin: 0; padding-left: 18px; font-size: 14px; }
-    .story li { margin-bottom: 4px; }
-    @media (max-width: 860px) { .story-in { grid-template-columns: 1fr; } .story-in > div { border-left: 0; border-top: 1px solid var(--line); } .story-in > div:first-child { border-top: 0; } }
-
-    main { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; margin-top: 20px; }
+    .story-in { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .flow-row { display: flex; align-items: center; gap: 12px; }
+    .flow-label { flex: none; width: 52px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+    .flow-label.fix { color: var(--done); }
+    .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; }
+    .flow li { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--slate-bg); white-space: nowrap; }
+    .flow li { position: relative; }
+    .flow li + li { margin-left: 22px; }
+    .flow li + li::before { content: "→"; position: absolute; left: -17px; color: var(--text-2); }
+    .flow .bad { background: var(--red-bg); color: #a32020; }
+    .flow .card { background: var(--navy); color: #fff; font-weight: 600; }
+    .flow .good { background: var(--done-bg); color: var(--done); font-weight: 600; }
+    .flow-note { margin: 0; font-size: 13px; color: var(--text-2); }
+    @media (max-width: 600px) { .flow-row { flex-direction: column; align-items: flex-start; gap: 4px; } }
+    .live { max-width: 1100px; margin: 18px auto 0; padding: 0 16px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .live b { white-space: nowrap; color: var(--done); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+    .live-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #1fa34a; box-shadow: 0 0 0 0 rgba(31,163,74,.5); }
+    @media (prefers-reduced-motion: no-preference) { .live-dot { animation: live 1.6s ease-out infinite; } }
+    @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(31,163,74,.5); } 100% { box-shadow: 0 0 0 8px rgba(31,163,74,0); } }
+    main { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; margin-top: 10px; }
     @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
     .side-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; margin-bottom: 6px; }
     .side-note { margin: 0 0 12px; font-size: 14px; color: var(--text-2); }
@@ -139,30 +147,25 @@
     <button class="btn" id="about">About</button>
   </header>
 
-  <section class="story" aria-label="The problem">
+  <section class="story" aria-label="The problem and the fix">
     <div class="story-in">
-      <div>
-        <h3>What's happening</h3>
-        <p>A returning HDFC Bank customer opens the app. It spots a <b>new SIM</b>, a <b>new phone</b> or hits a <b>system error</b>, and sends them back to <b>full registration</b>: customer ID, OTP, SIM link and MPIN, all again. Many give up or call support.</p>
-        <blockquote>"Every time I try to log in … 'It's not you, it's the system. We are unable to proceed at the moment.'"<small>Google Play review, Sep 2026</small></blockquote>
-      </div>
-      <div>
-        <h3>The fix</h3>
-        <p>A <b>recovery card</b> that says in plain words why the login paused, keeps the steps the customer already passed, and lists only the ones left.</p>
-        <p>Every security check stays. Only the repeated steps go.</p>
-        <p style="color:var(--text-2);font-size:13px">Login problems show up in 15% of one 100-review sample of the app.</p>
-      </div>
-      <div>
-        <h3>What you do here</h3>
-        <ol>
-          <li>On the left you are the <b>customer</b>. Pick why the login stopped.</li>
-          <li>Look at <b>Today's app</b>: the dead end.</li>
-          <li>Switch to <b>With recovery card</b> and tap the blue button on the phone to finish each step.</li>
-          <li>On the right is what the <b>bank's team</b> sees: where logins drop off and how many the card wins back.</li>
+      <div class="flow-row">
+        <span class="flow-label">Today</span>
+        <ol class="flow">
+          <li>Login</li><li>New SIM found</li><li class="bad">Register again</li><li class="bad">Customer ID again</li><li>OTP</li><li>Link SIM</li><li>MPIN</li><li class="bad">Many quit or call support</li>
         </ol>
       </div>
+      <div class="flow-row">
+        <span class="flow-label fix">Fix</span>
+        <ol class="flow">
+          <li>Login</li><li>New SIM found</li><li class="card">Recovery card: keeps what's done</li><li>OTP</li><li>Link SIM</li><li>MPIN</li><li class="good">Logged in</li>
+        </ol>
+      </div>
+      <p class="flow-note">Repeated steps go. Every security check stays. Login problems appear in 15% of a 100-review sample of the app.</p>
     </div>
   </section>
+
+  <p class="live"><span class="live-dot" aria-hidden="true"></span><b>Live prototype</b> Tap the blue button on the phone to try it.</p>
 
   <main>
     <section class="cust" aria-labelledby="cust-title">
@@ -285,7 +288,7 @@
       const total = c.steps.length, finished = done >= total;
       setTip(finished
         ? "Done: the customer is logged in without registering again. Try another reason above, or \"Today's app\" to compare."
-        : `You are the customer. Tap the blue "${c.steps[done][1]}" button on the phone to finish step ${done + 1} of ${total}. Tap "Close the app and come back" to see that progress is kept.`,
+        : `Tap the blue "${c.steps[done][1]}" button on the phone (step ${done + 1} of ${total}).`,
         finished ? "Logged in" : `Step ${done + 1} of ${total}`);
       el.innerHTML = `
         <h3>${finished ? "You're logged in" : "Let's get you back in"}</h3>
