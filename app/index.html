@@ -11,15 +11,25 @@
       --page: #f4f6f9; --panel: #fff; --text: #1d1f22; --text-2: #5b5f66; --line: #dcdfe4;
       --slate: #2c3440; --slate-bg: #eef1f5; --bar: #4a4f57; --bar-skip: #c9cbcf;
       --done: #1e7a3d; --done-bg: #e6f3ea; --warn: #8a5a00; --warn-bg: #fbf1dc;
+      --navy-ink: #004c8f; --red-ink: #a32020; --howto-bg: #fff8e6; --howto-line: #f3d58a; --panel-line: #d5dbe3;
+      --track: #c3cad3; --frame: #1c1c1c;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10141b; --panel: #1b212b; --text: #e6e8eb; --text-2: #a3abb6; --line: #333b47;
+      --navy-bg: #14304d; --navy-ink: #8cbdf0; --red-bg: #3a1c1e; --red-ink: #ff9a9a;
+      --slate: #0b0e13; --slate-bg: #151a22; --bar: #a5aeb9; --bar-skip: #4a525e;
+      --done: #5cc985; --done-bg: #183222; --warn: #e9bd6a; --warn-bg: #2f2711;
+      --howto-bg: #2f2711; --howto-line: #6b5520; --panel-line: #2b323d; --track: #3a424e; --frame: #000;
     }
     * { box-sizing: border-box; }
     body { font: 15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; margin: 0; color: var(--text); background: var(--page); }
     header, main, .story, footer { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
     header { display: flex; align-items: center; gap: 12px; padding-top: 20px; }
-    h1 { font-size: 22px; margin: 0; flex: 1; color: var(--navy); }
+    h1 { font-size: 22px; margin: 0; flex: 1; color: var(--navy-ink); }
     h2 { font-size: 16px; margin: 0 0 12px; }
     .btn { border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px; font: 600 14px inherit; font-family: inherit; background: var(--panel); color: var(--text); cursor: pointer; min-height: 40px; }
-    .btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; width: 100%; }
+    .btn-primary { background: var(--navy); border-color: var(--navy-ink); color: #fff; width: 100%; }
     .btn-quiet { border: 0; background: none; color: var(--text-2); text-decoration: underline; padding: 6px 0; min-height: 0; }
     :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
@@ -33,7 +43,7 @@
     .flow li { position: relative; }
     .flow li + li { margin-left: 22px; }
     .flow li + li::before { content: "→"; position: absolute; left: -17px; color: var(--text-2); }
-    .flow .bad { background: var(--red-bg); color: #a32020; }
+    .flow .bad { background: var(--red-bg); color: var(--red-ink); }
     .flow .card { background: var(--navy); color: #fff; font-weight: 600; }
     .flow .good { background: var(--done-bg); color: var(--done); font-weight: 600; }
     .flow-note { margin: 0; font-size: 13px; color: var(--text-2); }
@@ -47,31 +57,31 @@
     @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
     .side-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; margin-bottom: 6px; }
     .side-note { margin: 0 0 12px; font-size: 14px; color: var(--text-2); }
-    .cust { background: #fff; border: 2px solid var(--navy-bg); border-radius: 16px; padding: 16px; }
-    .cust .side-tag { background: var(--navy-bg); color: var(--navy); }
+    .cust { background: var(--panel); border: 2px solid var(--navy-bg); border-radius: 16px; padding: 16px; }
+    .cust .side-tag { background: var(--navy-bg); color: var(--navy-ink); }
     .team { background: var(--slate-bg); border-radius: 16px; padding: 16px; }
-    .team .side-tag { background: #dde3ea; color: var(--slate); }
-    .howto { background: #fff8e6; border: 1px solid #f3d58a; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+    .team .side-tag { background: var(--line); color: var(--text); }
+    .howto { background: var(--howto-bg); border: 1px solid var(--howto-line); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
     .howto b { display: block; margin-bottom: 2px; }
 
     .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
     fieldset { border: 0; padding: 0; margin: 0; }
     legend { font-size: 13px; color: var(--text-2); padding: 0; margin-bottom: 4px; }
     .seg { display: inline-flex; border: 1px solid var(--navy); border-radius: 6px; overflow: hidden; background: var(--panel); }
-    .seg label { position: relative; padding: 7px 12px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--navy); border-left: 1px solid var(--navy); }
+    .seg label { position: relative; padding: 7px 12px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--navy-ink); border-left: 1px solid var(--navy); }
     .seg label:first-of-type { border-left: 0; }
     .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
     .seg label:has(input:checked) { background: var(--navy); color: #fff; }
     .seg label:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: -2px; }
 
-    .phone { border: 8px solid #1c1c1c; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.12); max-width: 340px; margin: 0 auto; min-height: 540px; display: flex; flex-direction: column; }
+    .phone { border: 8px solid var(--frame); border-radius: 28px; overflow: hidden; background: var(--panel); box-shadow: 0 6px 20px rgba(0,0,0,.12); max-width: 340px; margin: 0 auto; min-height: 540px; display: flex; flex-direction: column; }
     .app-bar { background: var(--navy); color: #fff; padding: 12px 16px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; }
     .app-bar span { font-weight: 400; opacity: .8; font-size: 13px; }
     .app-bar::after { content: none; }
     .screen { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-top: 3px solid var(--red); }
-    .screen h3 { font-size: 19px; margin: 0; color: var(--navy-dark); }
+    .screen h3 { font-size: 19px; margin: 0; color: var(--navy-ink); }
     .screen p { margin: 0; }
-    .err-box { background: var(--red-bg); color: #a32020; border-radius: 8px; padding: 14px; }
+    .err-box { background: var(--red-bg); color: var(--red-ink); border-radius: 8px; padding: 14px; }
     .reason { color: var(--text-2); }
     .meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
     .meter span { display: block; height: 100%; background: var(--done); transition: width .3s; }
@@ -82,7 +92,7 @@
     li.is-done { background: var(--done-bg); border-color: transparent; }
     li.is-done .dot { background: var(--done); border-color: var(--done); }
     li.is-done .dot::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
-    li.is-next { border-color: var(--navy); border-width: 2px; }
+    li.is-next { border-color: var(--navy-ink); border-width: 2px; }
     li .tag { margin-left: auto; font-size: 12px; color: var(--done); }
     .resumed { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 8px 10px; font-size: 14px; }
     .actions { margin-top: auto; display: flex; flex-direction: column; gap: 6px; align-items: center; }
@@ -90,7 +100,7 @@
     @media (prefers-reduced-motion: no-preference) { .actions .btn-primary, .actions .btn-go { animation: nudge 1.6s ease-in-out infinite; } }
     @keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(0,76,143,.4); } 50% { box-shadow: 0 0 0 6px rgba(0,76,143,0); } }
 
-    .panel { background: var(--panel); border: 1px solid #d5dbe3; border-radius: 10px; overflow: hidden; }
+    .panel { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 10px; overflow: hidden; }
     .panel + .panel { margin-top: 16px; }
     .panel-bar { background: var(--slate); color: #fff; padding: 10px 18px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
     .panel-bar span { font-weight: 400; opacity: .75; }
@@ -118,9 +128,28 @@
     .verify p { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }
     .verify ul { margin: 0; padding-left: 18px; font-size: 14px; }
     .verify li { margin-bottom: 4px; }
-    .verify a { color: var(--navy); font-weight: 600; }
+    .verify a { color: var(--navy-ink); font-weight: 600; }
+    main { display: block; }
+    .cust:not([hidden]) { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+    @media (max-width: 760px) { .cust:not([hidden]) { grid-template-columns: 1fr; } }
+    .team .panel-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .switchbar { max-width: 1100px; margin: 18px auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; }
+    .viewswitch { display: inline-flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+    .viewswitch .side { font-weight: 700; font-size: 15px; color: var(--text-2); cursor: pointer; user-select: none; }
+    .viewswitch .side.on { color: var(--navy-ink); }
+    .viewswitch .side-t.on { color: var(--text); }
+    .switch { position: relative; width: 56px; height: 30px; flex: none; border: 0; border-radius: 999px; background: var(--navy); cursor: pointer; padding: 0; transition: background .2s; }
+    .switch[aria-checked="true"] { background: var(--slate); box-shadow: inset 0 0 0 1px var(--bar-skip); }
+    .switch .knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+    .switch[aria-checked="true"] .knob { transform: translateX(26px); }
+    .theme { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); }
+    .theme .switch { width: 44px; height: 24px; background: var(--track); }
+    .theme .switch .knob { width: 18px; height: 18px; }
+    .theme .switch[aria-checked="true"] { background: var(--navy); box-shadow: none; }
+    .theme .switch[aria-checked="true"] .knob { transform: translateX(20px); }
+    @media (max-width: 600px) { header { flex-wrap: wrap; } header h1 { flex-basis: 100%; } .theme { margin-right: auto; } }
     footer { color: var(--text-2); font-size: 13px; padding: 24px 16px 32px; }
-    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+    dialog { background: var(--panel); color: var(--text); border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
     dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
@@ -149,6 +178,7 @@
 <body>
   <header>
     <h1>Resume the login, don't restart registration</h1>
+    <span class="theme">Dark theme <button class="switch" id="themetoggle" role="switch" aria-checked="false" aria-label="Dark theme"><span class="knob"></span></button></span>
     <button class="btn" id="about">About</button>
   </header>
 
@@ -170,23 +200,30 @@
     </div>
   </section>
 
-  <p class="live"><span class="live-dot" aria-hidden="true"></span><b>Live prototype</b> Tap the blue button on the phone to try it.</p>
-
-  <main>
-    <section class="cust" aria-labelledby="cust-title">
-      <span class="side-tag">Customer view</span>
-      <p class="side-note" id="cust-title">What the customer sees on their phone when the login stops.</p>
-      <div class="controls">
-        <fieldset>
-          <legend>1. Why the login stopped</legend>
+  <div class="switchbar">
+    <div class="viewswitch">
+      <span class="side side-c on" data-view="cust">Customer view</span>
+      <button class="switch" id="viewtoggle" role="switch" aria-checked="false" aria-label="Show the HDFC Bank team view"><span class="knob"></span></button>
+      <span class="side side-t" data-view="team">HDFC Bank team view</span>
+    </div>
+    <fieldset>
+      <legend>Why the login stopped</legend>
           <div class="seg" id="trigger">
             <label><input type="radio" name="trigger" value="system_error">System error</label>
             <label><input type="radio" name="trigger" value="new_sim" checked>New SIM</label>
             <label><input type="radio" name="trigger" value="new_device">New phone</label>
           </div>
-        </fieldset>
+    </fieldset>
+  </div>
+  <p class="live"><span class="live-dot" aria-hidden="true"></span><b>Live prototype</b> <span id="live-hint">Tap the blue button on the phone to try it.</span></p>
+
+  <main>
+    <section class="cust" id="cust" aria-label="Customer view">
+      <div class="cust-left"><span class="side-tag">Customer view</span>
+      <p class="side-note" id="cust-title">What the customer sees on their phone when the login stops.</p>
+      <div class="controls">
         <fieldset>
-          <legend>2. Which version of the app</legend>
+          <legend>Which version of the app</legend>
           <div class="seg" id="view">
             <label><input type="radio" name="view" value="today">Today's app</label>
             <label><input type="radio" name="view" value="card" checked>With recovery card</label>
@@ -194,13 +231,14 @@
         </fieldset>
       </div>
       <div class="howto" id="howto" aria-live="polite"><b>How to try it</b></div>
+      </div>
       <div class="phone" aria-label="Phone screen mock">
         <div class="app-bar">Login <span id="bar-state"></span></div>
         <div class="screen" id="screen" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="team" aria-labelledby="team-title">
+    <section class="team" id="team" aria-label="HDFC Bank team view" hidden>
       <span class="side-tag">HDFC Bank team view</span>
       <p class="side-note" id="team-title">Internal numbers for the login product team: is the card worth building? Synthetic sample of 6,000 login events, not the bank's data.</p>
       <div class="panel">
@@ -371,6 +409,28 @@
     $("winback").oninput = () => renderNumbers();
     $("winback").onchange = () => track("feature_used", { feature: "winback", value: $("winback").value });
 
+
+    // Prototype 2: one view at a time, switched by one toggle.
+    function showView(which) {
+      const team = which === "team";
+      $("cust").hidden = team; $("team").hidden = !team;
+      $("viewtoggle").setAttribute("aria-checked", team);
+      document.querySelector(".side-c").classList.toggle("on", !team);
+      document.querySelector(".side-t").classList.toggle("on", team);
+      $("live-hint").textContent = team ? "Switch the reason above: the funnel and numbers follow it." : "Tap the blue button on the phone to try it.";
+      track("feature_used", { feature: "switch_view", view: which });
+    }
+    $("viewtoggle").onclick = () => showView($("team").hidden ? "team" : "cust");
+    document.querySelectorAll(".viewswitch .side").forEach((el) => (el.onclick = () => showView(el.dataset.view)));
+
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      $("themetoggle").setAttribute("aria-checked", dark);
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    }
+    $("themetoggle").onclick = () => setTheme(document.documentElement.dataset.theme !== "dark");
+    setTheme(localStorage.getItem("theme") === "dark");
+    if (location.hash.includes("dark")) setTheme(true);
     renderScreen();
     loadData().then((d) => { data = d; renderNumbers(); });
   </script>

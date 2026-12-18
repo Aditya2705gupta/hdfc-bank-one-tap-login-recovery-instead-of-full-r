@@ -25,6 +25,6 @@
     "problem": "A returning customer whose login stops at a SIM-change check or a generic error is sent back to full registration.",
     "evidence": "Login issues appear in 15% of App Vulture's 100-review sample of the app, and reviewers describe redoing registration after a SIM change.",
     "solution": "A recovery card that says why the login paused, lists only the steps still needed, and resumes where the customer left off.",
-    "tryFirst": "You are the customer on the left: pick why the login stopped, look at Today's app, then switch to With recovery card and tap the blue button through each step. The right side is the bank team's view."
+    "tryFirst": "Use the toggle at the top to switch between the Customer view (tap the blue button on the phone) and the HDFC Bank team view (where logins drop off, and the numbers behind them)."
   }
 }
