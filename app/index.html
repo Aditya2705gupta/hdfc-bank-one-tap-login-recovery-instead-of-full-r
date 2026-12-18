@@ -114,6 +114,7 @@
     .note { font-size: 13px; color: var(--text-2); margin: 10px 0 0; }
     .per1000 { display: flex; gap: 4px 24px; margin-top: 12px; font-size: 14px; flex-wrap: wrap; }
     .per1000 b { font-variant-numeric: tabular-nums; }
+    .src-note { margin: 0 0 14px; padding: 8px 10px; background: var(--warn-bg); color: var(--warn); border-radius: 6px; font-size: 13px; }
     .verify p { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }
     .verify ul { margin: 0; padding-left: 18px; font-size: 14px; }
     .verify li { margin-bottom: 4px; }
@@ -204,7 +205,7 @@
       <p class="side-note" id="team-title">Internal numbers for the login product team: is the card worth building? Synthetic sample of 6,000 login events, not the bank's data.</p>
       <div class="panel">
         <div class="panel-bar"><span style="opacity:1;font-weight:600" id="funnel-title">Where logins drop off today</span><span>internal</span></div>
-        <div class="panel-body"><div class="funnel" id="funnel" style="min-height:220px"></div></div>
+        <div class="panel-body"><p class="src-note" id="funnel-src"></p><div class="funnel" id="funnel" style="min-height:220px"></div></div>
       </div>
       <div class="panel">
         <div class="panel-bar">Same-session login <span>internal</span></div>
@@ -224,7 +225,7 @@
       <div class="panel">
         <div class="panel-bar">Check the numbers <span>source</span></div>
         <div class="panel-body verify">
-          <p>Every number on this side is computed from these files. Open them to check where each drop-off comes from.</p>
+          <p>The 6,000 sample events are in the CSV files; the SQL turns them into every number on this side. HDFC Bank&rsquo;s real login data is not public, so the events are simulated.</p>
           <ul>
             <li><a href="https://github.com/Aditya2705gupta/hdfc-bank-one-tap-login-recovery-instead-of-full-r/blob/main/sql/queries.sql#L5-L20" target="_blank" rel="noopener">Drop-off funnel SQL</a> (how many sessions reach each step)</li>
             <li><a href="https://github.com/Aditya2705gupta/hdfc-bank-one-tap-login-recovery-instead-of-full-r/blob/main/sql/queries.sql#L49" target="_blank" rel="noopener">Projection SQL</a> (the "with the recovery card" number)</li>
@@ -339,6 +340,7 @@
       const rows = data.views.funnel_by_trigger.filter((r) => r.trigger === trigger);
       const out = data.views.outcomes_by_trigger.find((r) => r.trigger === trigger);
       $("funnel-title").textContent = `Where ${{ system_error: "system-error", new_sim: "new-SIM", new_device: "new-phone" }[trigger]} logins drop off today`;
+      $("funnel-src").textContent = `Simulated, not HDFC Bank data. These are ${rows[0].sessions.toLocaleString("en-IN")} sample ${{ system_error: "system-error", new_sim: "new-SIM", new_device: "new-phone" }[trigger]} logins. The flow comes from app reviews; the share passing each step is my assumption. The SQL below counts them.`;
       $("funnel").innerHTML = rows.map((r) => `
         <div class="name">${LABEL[r.step] || r.step}${r.kind === "restart" ? "<small>Skipped by the card</small>" : ""}</div>
         <div class="track" title="${r.sessions.toLocaleString("en-IN")} of ${rows[0].sessions.toLocaleString("en-IN")} sessions">
