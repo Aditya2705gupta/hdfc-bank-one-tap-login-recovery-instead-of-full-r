@@ -114,6 +114,10 @@
     .note { font-size: 13px; color: var(--text-2); margin: 10px 0 0; }
     .per1000 { display: flex; gap: 4px 24px; margin-top: 12px; font-size: 14px; flex-wrap: wrap; }
     .per1000 b { font-variant-numeric: tabular-nums; }
+    .verify p { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }
+    .verify ul { margin: 0; padding-left: 18px; font-size: 14px; }
+    .verify li { margin-bottom: 4px; }
+    .verify a { color: var(--navy); font-weight: 600; }
     footer { color: var(--text-2); font-size: 13px; padding: 24px 16px 32px; }
     dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
     dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
@@ -215,6 +219,19 @@
           </div>
           <div class="per1000"><span>Per 1,000 events: <b id="extra">–</b> more logins</span><span><b id="support">–</b> fewer support contacts</span></div>
           <p class="note" id="note"></p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-bar">Check the numbers <span>source</span></div>
+        <div class="panel-body verify">
+          <p>Every number on this side is computed from these files. Open them to check where each drop-off comes from.</p>
+          <ul>
+            <li><a href="https://github.com/Aditya2705gupta/hdfc-bank-one-tap-login-recovery-instead-of-full-r/blob/main/sql/queries.sql#L5-L20" target="_blank" rel="noopener">Drop-off funnel SQL</a> (how many sessions reach each step)</li>
+            <li><a href="https://github.com/Aditya2705gupta/hdfc-bank-one-tap-login-recovery-instead-of-full-r/blob/main/sql/queries.sql#L49" target="_blank" rel="noopener">Projection SQL</a> (the "with the recovery card" number)</li>
+            <li><a href="https://github.com/Aditya2705gupta/hdfc-bank-one-tap-login-recovery-instead-of-full-r/blob/main/data/login_sessions.csv" target="_blank" rel="noopener">login_sessions.csv</a> and <a href="https://github.com/Aditya2705gupta/hdfc-bank-one-tap-login-recovery-instead-of-full-r/blob/main/data/flow_steps.csv" target="_blank" rel="noopener">flow_steps.csv</a> (the 6,000 events)</li>
+            <li><a href="https://github.com/Aditya2705gupta/hdfc-bank-one-tap-login-recovery-instead-of-full-r/blob/main/generate_dataset.py" target="_blank" rel="noopener">generate_dataset.py</a> (how the synthetic data is made, with its assumptions)</li>
+            <li><a href="https://github.com/Aditya2705gupta/hdfc-bank-one-tap-login-recovery-instead-of-full-r" target="_blank" rel="noopener">Full code on GitHub</a></li>
+          </ul>
         </div>
       </div>
     </section>
