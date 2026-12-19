@@ -182,6 +182,7 @@
     <h1>Resume the login, don't restart registration</h1>
     <span class="theme">Dark theme <button class="switch" id="themetoggle" role="switch" aria-checked="false" aria-label="Dark theme"><span class="knob"></span></button></span>
     <button class="btn" id="about">About</button>
+    <button class="btn" id="g-start" style="background:var(--navy);border-color:var(--navy-ink);color:#fff">Guide me</button>
   </header>
 
   <section class="story" aria-label="The problem and the fix">
@@ -435,6 +436,26 @@
     if (location.hash.includes("dark")) setTheme(true);
     renderScreen();
     loadData().then((d) => { data = d; renderNumbers(); });
+  </script>
+  <script src="guide.js"></script>
+  <script>
+    // Step-by-step guide ("Prototype page layout" item 8): rings the next thing to tap.
+    document.documentElement.style.setProperty("--accent", "var(--navy-ink)");
+    Guide.init({
+      reset: () => {
+        showView("cust"); document.querySelector("input[name=trigger][value=new_sim]").checked = true; trigger = "new_sim";
+        done = 1; resumed = false; $("winback").value = 100; setView("card"); renderNumbers();
+      },
+      steps: [
+        { el: "#screen .btn-primary", text: "Tap the blue \"Verify with OTP\" button", why: "A new SIM paused the login. The card keeps the steps already passed and asks only for what's left.", done: () => done >= 2 },
+        { el: "#screen .btn-primary", text: "Keep tapping the blue button until you're logged in", why: "Every safety check stays; nothing is skipped except the steps already done.", done: () => done >= 4, count: () => `${done - 1} of 3 taps` },
+        { el: "#view label:first-child", text: "Now tap \"Today's app\" to compare", why: "The same new SIM in the app as it works today.", done: () => view === "today" },
+        { el: "#screen .btn", text: "Tap \"Register again\"", why: "Today the customer is sent back to full registration, even though most checks were already passed.", done: () => view === "card" },
+        { el: "#viewtoggle", text: "Flip this switch to the HDFC Bank team view", why: "The numbers behind the idea, for the login product team.", done: () => !$("team").hidden },
+        { el: "#winback", text: "Drag the slider", why: "Say how much of the restart drop-off the card wins back; the logins and support numbers follow.", done: () => +$("winback").value !== 100 },
+        { el: ".verify", text: "Every number links to its SQL and CSV here", why: "That's the whole prototype. Tap \"Guide me\" any time to go again.", finish: true },
+      ],
+    });
   </script>
 </body>
 </html>
