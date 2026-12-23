@@ -251,6 +251,20 @@
     dialog { border-radius: 16px; box-shadow: var(--m-shadow-high); }
     @media (max-width: 1000px) { .stage-in { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 16px; } .headline { font-size: 30px; line-height: 38px; } }
     @media (max-width: 600px) { body > header .sub { display: none; } .stage .stat b { font-size: 34px; line-height: 42px; } .flow li, .flow li + li { min-width: 72px; } }
+  
+    /* Device layer (design master): the RedBus phone. Phone first at 360x720, the screen scrolls inside it,
+       a status bar and the app's own tab bar. The controls sit beside it. */
+    .cust:not([hidden]) { display: grid; grid-template-columns: 376px minmax(0, 520px); gap: 56px; align-items: start; justify-content: start; }
+    .cust > .phone { order: -1; }
+    .phone { position: relative; width: 360px; max-width: none; height: 720px; min-height: 0; margin: 0; justify-self: start;
+      border: 8px solid #0d0d0f; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--m-shadow-device, var(--shadow-device)); }
+    .phone > * { flex-shrink: 0; }
+    .phone > .screen, .phone > #screen, .phone > .chat { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .ph-status { display: flex; justify-content: space-between; padding: 8px 20px 4px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--ph-sb); color: var(--ph-sf); }
+    .ph-nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: #fff; border-top: 1px solid rgba(0, 0, 0, .08); padding: 8px 0 10px; font-size: 11px; color: #6b6b72; text-align: center; }
+    .ph-nav .on { color: var(--ph-on); font-weight: 700; }
+    @media (max-width: 960px) { .cust:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cust > .phone { margin: 0 auto; justify-self: center; } }
+    @media (max-width: 600px) { .phone { width: 100%; max-width: 360px; height: 680px; } }
   </style>
   <script>
     // Live site only (*.vercel.app): the data comes from /api/data and usage goes to PostHog. Locally and in
@@ -343,7 +357,8 @@
       </div>
       <div class="howto" id="howto" aria-live="polite"><b>How to try it</b></div>
       </div>
-      <div class="phone" aria-label="Phone screen mock">
+      <div class="phone" style="--ph-sb: var(--navy); --ph-sf: #fff; --ph-on: var(--navy)" aria-label="Phone screen mock">
+          <div class="ph-status" aria-hidden="true"><span>9:41</span><span>4G · 82%</span></div>
         <div class="app-bar"><img class="app-logo" src="logo.png" alt="HDFC Bank" width="138" height="24"><span id="bar-state"></span></div>
         <div class="screen" id="screen" aria-live="polite"></div>
       </div>
